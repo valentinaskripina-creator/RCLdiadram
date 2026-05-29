@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная: векторные диаграммы (построение в тетради)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 24px;
+            color: #1e2a3a;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            padding: 28px 32px 36px;
+        }
+        h1 {
+            font-size: 1.9rem;
+            margin: 0 0 0.25rem 0;
+            color: #0f3b5c;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        h1 small {
+            font-size: 0.85rem;
+            font-weight: normal;
+            background: #e9ecef;
+            padding: 4px 12px;
+            border-radius: 40px;
+            color: #2c5282;
+        }
+        .instruction {
+            background: #f0f9ff;
+            border-left: 6px solid #0284c7;
+            padding: 16px 20px;
+            border-radius: 20px;
+            margin: 20px 0 24px;
+            line-height: 1.5;
+        }
+        .task-selector {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 16px 20px;
+            margin-bottom: 28px;
+            border: 1px solid #e2e8f0;
+        }
+        .task-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 12px 0 16px;
+        }
+        .task-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .task-btn.active {
+            background: #1e4a76;
+            border-color: #0f3b5c;
+            color: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .task-description {
+            background: #fff7e0;
+            padding: 14px 18px;
+            border-radius: 20px;
+            border-left: 4px solid #f59e0b;
+            font-size: 1rem;
+        }
+        .vectors-form {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 16px 0;
+        }
+        .vector-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+            background: #f9fafb;
+            padding: 14px 18px;
+            margin: 12px 0;
+            border-radius: 60px;
+            border: 1px solid #e2e8f0;
+        }
+        .vector-name {
+            font-weight: 800;
+            font-size: 1.2rem;
+            background: #2d3748;
+            color: white;
+            padding: 4px 16px;
+            border-radius: 40px;
+            min-width: 70px;
+            text-align: center;
+        }
+        .input-group {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .input-group label {
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        .input-group input {
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            width: 100px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin: 24px 0 20px;
+        }
+        .btn {
+            background: #e9ecef;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.1s;
+            font-size: 0.9rem;
+        }
+        .btn-check {
+            background: #2c7a4d;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .btn-check:hover {
+            background: #1f5e3a;
+        }
+        .btn-clear {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        .result-panel {
+            background: #f1f5f9;
+            border-radius: 24px;
+            padding: 18px 22px;
+            margin-top: 28px;
+            font-size: 0.95rem;
+            border-left: 6px solid #3b82f6;
+        }
+        .success {
+            color: #166534;
+            background: #e0f2e7;
+        }
+        .error {
+            color: #991b1b;
+            background: #fee2e2;
+        }
+        .detail-list {
+            margin-top: 12px;
+            padding-left: 20px;
+        }
+        hr {
+            margin: 20px 0;
+            border-color: #e2e8f0;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            margin-top: 28px;
+            color: #5b6e8c;
+        }
+        .hint {
+            background: #e6f7ec;
+            padding: 10px 16px;
+            border-radius: 20px;
+            margin-top: 16px;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 680px) {
+            .container { padding: 20px; }
+            .vector-row { flex-direction: column; align-items: stretch; border-radius: 24px; }
+            .input-group { justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📐 Векторные диаграммы напряжений <small>лабораторная работа</small></h1>
+    <div class="instruction">
+        <strong>✏️ Инструкция (работа в тетради):</strong><br>
+        1. Выберите вариант задания (RLC, RL или RC).<br>
+        2. В тетради начертите оси координат, выберите масштаб (например, 1 см = 10 В).<br>
+        3. Постройте векторы напряжений на элементах: для последовательной цепи ток совпадает с осью X (0°).<br>
+           • <strong>UR</strong> – вдоль оси X (угол 0°).<br>
+           • <strong>UL</strong> – вверх, угол +90° (опережает ток).<br>
+           • <strong>UC</strong> – вниз, угол –90° (или 270°).<br>
+        4. Постройте вектор общего напряжения <strong>U</strong> как геометрическую сумму (правило многоугольника).<br>
+        5. Измерьте линейкой и транспортиром длину и угол вектора U. Запишите значения в поля ниже.<br>
+        6. Нажмите «Проверить» – система сравнит ваши результаты с точными расчётными.
+    </div>
+
+    <div class="task-selector">
+        <div style="font-weight: bold; margin-bottom: 6px;">📌 Выберите вариант</div>
+        <div class="task-buttons" id="taskButtons">
+            <button data-task="1" class="task-btn active">RLC (последоват.)</button>
+            <button data-task="2" class="task-btn">RL (катушка)</button>
+            <button data-task="3" class="task-btn">RC (конденсатор)</button>
+        </div>
+        <div id="taskDescription" class="task-description">
+            <strong>Условие:</strong> В последовательной RLC цепи: UR = 40 В, UL = 60 В, UC = 25 В. Постройте диаграмму и определите U.
+        </div>
+    </div>
+
+    <div class="vectors-form">
+        <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 8px;">⚡ Введите результаты из вашей тетради</div>
+        
+        <!-- Блок для UR -->
+        <div class="vector-row">
+            <div class="vector-name">UR</div>
+            <div class="input-group">
+                <label>Длина (В):</label>
+                <input type="number" id="urLen" step="0.5" value="40" style="width:90px">
+                <label>Угол (°):</label>
+                <input type="number" id="urAngle" step="1" value="0" style="width:90px" readonly disabled style="background:#eef2ff;">
+                <span style="font-size:0.75rem; color:#3b6e9e;">(всегда 0°)</span>
+            </div>
+        </div>
+
+        <div class="vector-row">
+            <div class="vector-name">UL</div>
+            <div class="input-group">
+                <label>Длина (В):</label>
+                <input type="number" id="ulLen" step="0.5" value="60" style="width:90px">
+                <label>Угол (°):</label>
+                <input type="number" id="ulAngle" step="1" value="90" style="width:90px" readonly disabled style="background:#eef2ff;">
+                <span style="font-size:0.75rem;">(всегда 90°)</span>
+            </div>
+        </div>
+
+        <div class="vector-row" id="ucRow">
+            <div class="vector-name">UC</div>
+            <div class="input-group">
+                <label>Длина (В):</label>
+                <input type="number" id="ucLen" step="0.5" value="25" style="width:90px">
+                <label>Угол (°):</label>
+                <input type="number" id="ucAngle" step="1" value="270" style="width:90px" readonly disabled style="background:#eef2ff;">
+                <span style="font-size:0.75rem;">(всегда -90° / 270°)</span>
+            </div>
+        </div>
+
+        <div class="vector-row">
+            <div class="vector-name">U (общее)</div>
+            <div class="input-group">
+                <label>Длина (В):</label>
+                <input type="number" id="uLen" step="0.5" placeholder="например 53.2" style="width:100px">
+                <label>Угол (°):</label>
+                <input type="number" id="uAngle" step="1" placeholder="например 41" style="width:100px">
+            </div>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <button id="checkBtn" class="btn btn-check">✅ Проверить диаграмму</button>
+        <button id="resetBtn" class="btn btn-clear">⟳ Сбросить поля (к эталону)</button>
+    </div>
+
+    <div id="resultPanel" class="result-panel">
+        💡 Нажмите «Проверить», чтобы оценить правильность ваших измерений.
+    </div>
+
+    <div class="hint">
+        📐 <strong>Как вычислить точно (для самопроверки):</strong><br>
+        • Для RLC: U = √( UR² + (UL − UC)² ), угол φ = arctg((UL−UC)/UR).<br>
+        • Для RL: U = √(UR²+UL²), φ = arctg(UL/UR).<br>
+        • Для RC: U = √(UR²+UC²), φ = − arctg(UC/UR).<br>
+        Вводите свои измеренные значения — программа сравнит их с точными.
+    </div>
+    <footer>✔️ Допускается погрешность: длина ±2 В или 5%, угол ±5°. Угол UC = 270° (или -90°).</footer>
+</div>
+
+<script>
+    // Данные эталонов для каждого задания
+    const tasksData = {
+        1: {   // RLC
+            ur: 40, ul: 60, uc: 25,
+            u: { length: 53.15, angle: 41.2 },
+            showUc: true
+        },
+        2: {   // RL
+            ur: 30, ul: 40, uc: null,
+            u: { length: 50, angle: 53.13 },
+            showUc: false
+        },
+        3: {   // RC
+            ur: 30, ul: null, uc: 40,
+            u: { length: 50, angle: 306.87 },   // -53.13° -> 306.87°
+            showUc: true
+        }
+    };
+
+    let currentTask = 1;
+
+    // Обновить интерфейс в зависимости от задания (показывать/скрывать UC, менять значения по умолчанию)
+    function updateTaskUI() {
+        const task = tasksData[currentTask];
+        // Устанавливаем значения полей UR, UL, UC по эталону (чтобы студент видел условия)
+        document.getElementById('urLen').value = task.ur;
+        if (task.ul !== undefined && task.ul !== null) {
+            document.getElementById('ulLen').value = task.ul;
+        } else {
+            document.getElementById('ulLen').value = '';
+        }
+        // Показать/скрыть строку UC в зависимости от задания
+        const ucRow = document.getElementById('ucRow');
+        if (task.showUc) {
+            ucRow.style.display = 'flex';
+            if (task.uc !== undefined) document.getElementById('ucLen').value = task.uc;
+            else document.getElementById('ucLen').value = '';
+        } else {
+            ucRow.style.display = 'none';
+        }
+        // Сбросить поля для U
+        document.getElementById('uLen').value = '';
+        document.getElementById('uAngle').value = '';
+        // Обновить описание
+        let descText = '';
+        if (currentTask === 1) descText = 'В последовательной RLC цепи: UR = 40 В, UL = 60 В, UC = 25 В. Постройте диаграмму и определите U.';
+        else if (currentTask === 2) descText = 'Последовательная RL цепь: UR = 30 В, UL = 40 В. Постройте диаграмму (UC отсутствует). Найдите U.';
+        else descText = 'Последовательная RC цепь: UR = 30 В, UC = 40 В. Постройте диаграмму (UL отсутствует). Найдите U.';
+        document.getElementById('taskDescription').innerHTML = `<strong>Условие:</strong> ${descText}`;
+    }
+
+    // Проверка с допусками
+    function checkDiagram() {
+        const task = tasksData[currentTask];
+        // Получаем введённые пользователем значения
+        let ur = parseFloat(document.getElementById('urLen').value);
+        let ul = parseFloat(document.getElementById('ulLen').value);
+        let uc = parseFloat(document.getElementById('ucLen').value);
+        let uLenUser = parseFloat(document.getElementById('uLen').value);
+        let uAngleUser = parseFloat(document.getElementById('uAngle').value);
+
+        // Валидация чисел
+        if (isNaN(ur)) ur = 0;
+        if (isNaN(ul)) ul = 0;
+        if (isNaN(uc)) uc = 0;
+        if (isNaN(uLenUser) || isNaN(uAngleUser)) {
+            document.getElementById('resultPanel').innerHTML = `<div class="error" style="padding:12px; border-radius:20px;">❌ Ошибка: введите числовые значения для длины и угла вектора U.</div>`;
+            return;
+        }
+
+        // Проверка, что UR, UL, UC соответствуют условию (эталону) – но задание жёстко задаёт эти напряжения, 
+        // они не должны меняться студентом. Однако можно предупредить, если вдруг изменил.
+        let warnings = [];
+        if (Math.abs(ur - task.ur) > 0.1) warnings.push(`UR должно быть ${task.ur} В, у вас ${ur}. Измените согласно условию.`);
+        if (task.ul !== null && Math.abs(ul - task.ul) > 0.1) warnings.push(`UL должно быть ${task.ul} В, у вас ${ul}.`);
+        if (task.showUc && task.uc !== null && Math.abs(uc - task.uc) > 0.1) warnings.push(`UC должно быть ${task.uc} В, у вас ${uc}.`);
+        
+        // Эталонные значения U
+        const targetLen = task.u.length;
+        let targetAngle = task.u.angle;
+        // Нормализация углов для сравнения (0..360)
+        function normAngle(a) { let x = a % 360; if (x<0) x+=360; return x; }
+        let userAngleNorm = normAngle(uAngleUser);
+        let targetAngleNorm = normAngle(targetAngle);
+        let angleDiff = Math.abs(userAngleNorm - targetAngleNorm);
+        angleDiff = Math.min(angleDiff, 360 - angleDiff);
+        
+        const lenDiff = Math.abs(uLenUser - targetLen);
+        const lenOk = (lenDiff <= 2) || (lenDiff / targetLen <= 0.05);
+        const angleOk = angleDiff <= 5;
+        
+        let resultHtml = '';
+        if (warnings.length > 0) {
+            resultHtml += `<div style="background:#fff3cd; padding:12px; border-radius:20px; margin-bottom:12px;">⚠️ Внимание: ${warnings.join('; ')}<br>Вектор U должен строиться на основе заданных значений.</div>`;
+        }
+        
+        if (lenOk && angleOk) {
+            resultHtml += `<div class="success" style="padding:14px; border-radius:20px;">🎉 <strong>Отлично!</strong> Ваши значения U (${uLenUser} В, ${uAngleUser}°) соответствуют правильной векторной диаграмме.</div>`;
+        } else {
+            resultHtml += `<div class="error" style="padding:14px; border-radius:20px;">❌ <strong>Несоответствие.</strong> `;
+            if (!lenOk) resultHtml += `Длина U: у вас ${uLenUser} В, должно быть ≈ ${targetLen.toFixed(2)} В. `;
+            if (!angleOk) resultHtml += `Угол U: у вас ${uAngleUser}°, должно быть ≈ ${targetAngle.toFixed(1)}° (или ${targetAngleNorm}°). `;
+            resultHtml += `</div>`;
+        }
+        
+        // Дополнительная информация: точные значения
+        resultHtml += `<div style="margin-top: 14px; background:#e6f0fa; border-radius: 18px; padding: 12px;">
+        <strong>📐 Точные расчётные значения:</strong><br>
+        • UR = ${task.ur} В (0°)<br>
+        ${task.ul !== null ? `• UL = ${task.ul} В (90°)` : ''}<br>
+        ${task.showUc && task.uc !== null ? `• UC = ${task.uc} В (270°)` : ''}<br>
+        • |U| = ${targetLen.toFixed(2)} В, угол φ = ${targetAngle.toFixed(2)}° (относительно оси X).<br>
+        Проверьте своё построение в тетради.
+        </div>`;
+        
+        document.getElementById('resultPanel').innerHTML = resultHtml;
+    }
+
+    function resetToTask() {
+        const task = tasksData[currentTask];
+        document.getElementById('urLen').value = task.ur;
+        if (task.ul !== null) document.getElementById('ulLen').value = task.ul;
+        else document.getElementById('ulLen').value = '';
+        if (task.showUc && task.uc !== null) document.getElementById('ucLen').value = task.uc;
+        else document.getElementById('ucLen').value = '';
+        document.getElementById('uLen').value = '';
+        document.getElementById('uAngle').value = '';
+        document.getElementById('resultPanel').innerHTML = '🔄 Сброшено к условию задания. Введите измеренные значения U из вашей тетради.';
+    }
+
+    // Обработчики смены задания
+    function setTask(taskId) {
+        currentTask = taskId;
+        // Активная кнопка
+        document.querySelectorAll('.task-btn').forEach(btn => {
+            if (parseInt(btn.getAttribute('data-task')) === taskId) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        updateTaskUI();
+        resetToTask();
+    }
+
+    // Инициализация событий
+    document.getElementById('checkBtn').addEventListener('click', checkDiagram);
+    document.getElementById('resetBtn').addEventListener('click', resetToTask);
+    document.querySelectorAll('.task-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const taskId = parseInt(btn.getAttribute('data-task'), 10);
+            setTask(taskId);
+        });
+    });
+    
+    // Запуск
+    setTask(1);
+</script>
+</body>
+</html>
